@@ -1,0 +1,28 @@
+VERSÃO PARA IPHONE - RELATÓRIOS IGREJA AMOR E FÉ
+
+No iPhone o app é instalado pelo Safari (não existe arquivo APK nem App Store neste caminho). Ele fica com ícone na tela inicial e abre em tela cheia.
+
+1) COLOCAR NO GITHUB
+   Opção A (mesmo repositório do Android): no repositório, toque em "Add file" > "Upload files". Para criar a pasta, arraste os arquivos e, no campo do nome, escreva  iphone/  antes do nome de cada arquivo (ou envie pelo computador, dentro de uma pasta chamada iphone).
+   Opção B: crie um repositório novo (ex.: app-igreja-iphone), envie todos os arquivos na raiz e ative Settings > Pages > Deploy from a branch > main > / (root).
+   Envie TODOS os arquivos deste pacote, menos este GUIA.
+   O endereço fica assim:
+       Opção A:  https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/iphone/
+       Opção B:  https://SEU-USUARIO.github.io/app-igreja-iphone/
+
+2) FIREBASE
+   Nada novo: o arquivo firebase-config.js já vem preenchido com o mesmo projeto. Se o endereço usar o mesmo domínio github.io do app do Android, não precisa mudar nada no Firebase. Se usar outro domínio, adicione em Authentication > Configurações > Domínios autorizados.
+
+3) INSTALAR NO IPHONE (precisa ser pelo Safari)
+   - Abra o endereço no Safari.
+   - Toque no botão Compartilhar (quadrado com seta para cima).
+   - Role e toque em "Adicionar à Tela de Início" > Adicionar.
+   - Abra o app pelo ícone novo da tela inicial. Escolha a igreja e digite o PIN. Depois o app abre direto, já logado na igreja.
+
+4) PDF E EXCEL NO IPHONE
+   Ao gerar um PDF ou Excel, abre a folha de compartilhamento do iPhone: escolha "Salvar em Arquivos" ou outro app (WhatsApp, e-mail, Impressão).
+
+5) OBSERVAÇÕES
+   - O app instalado pela tela inicial guarda os dados do login separados do Safari. Entre de novo com o PIN dentro do app instalado.
+   - Se atualizar os arquivos no GitHub e o iPhone mostrar a versão antiga, feche o app por completo (arraste para cima) e abra de novo. Se persistir, apague o ícone e instale outra vez.
+   - Para sair da igreja: Início > Sessão > Sair desta igreja.

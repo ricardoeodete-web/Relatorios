@@ -1,0 +1,56 @@
+GUIA - 3 IGREJAS COM DADOS SEPARADOS (FIREBASE)
+
+COMO FUNCIONA
+- Cada igreja tem o seu acesso (um e-mail fixo + um PIN) e os seus dados em uma área separada do banco.
+- Quem entra numa igreja só enxerga e grava os dados dela. Não existe soma nem mistura entre igrejas.
+- Depois do primeiro acesso, o app continua logado naquela igreja neste aparelho, sem pedir o PIN de novo (até tocar em "Sair desta igreja").
+- A igreja de Mogi Mirim é a administradora: tem uma última aba "Admin" que mostra os gráficos de cada igreja (somente leitura, por enquanto).
+- O PIN é a senha da conta no Firebase (de 6 a 12 caracteres).
+
+1) AUTENTICAÇÃO (3 acessos)
+   Authentication > Começar > "E-mail/senha" > ativar.
+   Aba "Usuários" > "Adicionar usuário" (3 vezes). Os e-mails não precisam existir de verdade:
+       mogimirim@amorefe.app   senha = PIN de Mogi Mirim (administradora)
+       sorocaba1@amorefe.app   senha = PIN de Sorocaba 1
+       sorocaba2@amorefe.app   senha = PIN de Sorocaba 2
+   Atenção: "mogimirim" se escreve com G. Se você criou antes "admin@amorefe.app" ou "mojimirim@...", pode excluir.
+   Configurações > "Ações do usuário": desative "Ativar criação (cadastro)".
+   Entregue a cada igreja só o PIN dela.
+
+2) BANCO DE DADOS E REGRAS
+   Firestore Database > "Criar banco de dados" > modo PRODUÇÃO > local southamerica-east1 (São Paulo).
+   Aba "Regras": apague tudo, cole o texto abaixo e clique em "Publicar" (publique de novo se já tinha publicado outra versão):
+
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       function admin() {
+         return request.auth != null && request.auth.token.email == 'mogimirim@amorefe.app';
+       }
+       function daIgreja(id) {
+         return request.auth != null && request.auth.token.email == id + '@amorefe.app';
+       }
+       match /igrejas/{igreja}/{document=**} {
+         allow read, write: if admin() || daIgreja(igreja);
+       }
+     }
+   }
+
+   (Se mudar o domínio "amorefe.app" no firebase-config.js, troque também nas regras.)
+
+3) CÓDIGOS DO APP
+   O arquivo firebase-config.js já vem preenchido com o projeto relatorio-f4b0c.
+   Em Authentication > Configurações > "Domínios autorizados", adicione o endereço onde o app fica hospedado (ex.: seu-usuario.github.io).
+
+4) PUBLICAR
+   Envie todos os arquivos para o GitHub (substituindo os antigos), aguarde uns minutos, abra o endereço no Chrome do celular, escolha a igreja e digite o PIN.
+
+PIN
+- Cada igreja troca o próprio PIN em Início > Sessão.
+- PIN esquecido: no Firebase, em Authentication > Usuários, exclua o usuário da igreja e crie de novo com o MESMO e-mail e o PIN novo. Os dados não se perdem.
+
+OBSERVAÇÕES
+- Os dados ficam salvos automaticamente na nuvem. O app também guarda uma cópia no aparelho para funcionar com internet fraca e sincroniza quando a conexão volta. No primeiro acesso é preciso internet.
+- Dados que estavam só no aparelho ou no link antigo do Claude não sobem sozinhos.
+- Um PIN curto só numérico é fácil de adivinhar com muitas tentativas. O Firebase limita tentativas seguidas, mas prefira PINs mais longos.
+- Quem fica logado no aparelho entra direto na igreja. Em aparelhos compartilhados, use "Sair desta igreja".
